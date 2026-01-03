@@ -261,13 +261,7 @@ export class Presenton implements INodeType {
 			try {
 				const operation = this.getNodeParameter('operation', i) as string;
 				if (operation === 'generateAsync') {
-					const noOfSlides = this.getNodeParameter('noOfSlides', i, 5) as number;
-					if (typeof noOfSlides !== 'number' || noOfSlides <= 0) {
-						throw new NodeOperationError(this.getNode(), 'Invalid number of slides', {
-							description: 'No of Slides must be a positive number.',
-							itemIndex: i,
-						});
-					}
+
 
 					// Read additional (optional) fields
 					const advancedOptions = this.getNodeParameter('advancedOptions', i, {}) as IDataObject;
@@ -276,7 +270,7 @@ export class Presenton implements INodeType {
 					const body: any = {
 						content: this.getNodeParameter('content', i, '') as string,
 						template: this.getNodeParameter('template', i, 'general') as string,
-						n_slides: noOfSlides,
+						n_slides: this.getNodeParameter('noOfSlides', i, undefined) as number,
 						export_as: this.getNodeParameter('export_as', i, 'pdf') as string,
 						files: advancedOptions.files ? JSON.parse(advancedOptions.files as string) : null,
 						// Defaults for additional fields (applied unless overridden)
